@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cubic Yard Quick Reference: Conversions, Coverage, Bags and Weight Lookup</title>
+<meta name="description" content="Static lookup tables for cubic yards: 27 ft³ conversions, coverage by depth, bag counts, wheelbarrow loads, material weight ranges and unit equivalents.">
+<style>
+:root{
+  --paper:#f4f5f3; --surface:#ffffff; --ink:#1c2631; --muted:#556270; --rule:#cdd3d8;
+  --head:#e6eaec; --accent:#0a6a73; --mark:#f4c542; --mark-ink:#3a2e00;
+  --cube-top:#e3e9ed; --cube-left:#c9d3da; --cube-right:#aebcc6; --cube-line:#7d8c98;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#12181d; --surface:#1a2229; --ink:#e6ebef; --muted:#9aa7b2; --rule:#33404a;
+    --head:#232d35; --accent:#5cc3cc; --mark:#e0b43a; --mark-ink:#1b1500;
+    --cube-top:#2b3640; --cube-left:#222c35; --cube-right:#19212a; --cube-line:#5d6c78;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);-webkit-text-size-adjust:100%}
+.wrap{max-width:62rem;margin:0 auto;padding:1.25rem 1rem 4rem}
+a{color:var(--accent);text-underline-offset:.15em}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+header.hero{display:grid;grid-template-columns:1fr minmax(0,19rem);gap:1.5rem 2.5rem;align-items:center;padding:2rem 0 1.5rem;border-bottom:2px solid var(--ink)}
+h1{font:700 clamp(2rem,5vw,3.1rem)/1.08 var(--serif);margin:0 0 .75rem;letter-spacing:-.01em}
+.lede{font:400 1.25rem/1.4 var(--serif);margin:0 0 1rem}
+.lede mark{background:var(--mark);color:var(--mark-ink);padding:0 .25em;border-radius:2px}
+.source{font-size:.9rem;color:var(--muted);margin:0}
+.cube{width:100%;height:auto;display:block}
+.cube polygon{stroke:var(--cube-line);stroke-width:1;stroke-linejoin:round}
+.cube .ft{fill:var(--cube-top)} .cube .fl{fill:var(--cube-left)} .cube .fr{fill:var(--cube-right)}
+.cube .hl{fill:var(--mark);stroke:var(--ink);stroke-width:1.5}
+.cube .dim{font:600 13px var(--sans);fill:var(--muted)}
+
+nav.jump{display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;padding:.9rem 0;border-bottom:1px solid var(--rule);font-size:.95rem}
+nav.jump a{text-decoration:none;font-weight:600}
+nav.jump a:hover{text-decoration:underline}
+
+section{padding-top:2.5rem}
+h2{font:700 1.65rem/1.2 var(--serif);margin:0 0 .35rem}
+.cap{color:var(--muted);margin:0 0 1rem;font-size:.95rem;max-width:44rem}
+
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:0;border:1px solid var(--ink);background:var(--surface);margin:0 0 1.5rem}
+.quick div{padding:.7rem 1rem;border-bottom:1px solid var(--rule)}
+.quick dt{font-size:.85rem;color:var(--muted);margin:0}
+.quick dd{margin:0;font:600 1.15rem/1.3 var(--serif);font-variant-numeric:tabular-nums}
+
+.tools{display:flex;flex-wrap:wrap;gap:.6rem;align-items:end;margin:0 0 .9rem}
+.tools label{display:flex;flex-direction:column;font-size:.85rem;color:var(--muted);gap:.2rem}
+input,select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--muted);border-radius:4px;padding:.45rem .6rem;min-height:2.5rem}
+input[type=search]{min-width:15rem}
+.count{font-size:.85rem;color:var(--muted);align-self:center}
+
+.conv{background:var(--surface);border:1px solid var(--rule);padding:1rem;margin-top:1rem}
+.conv h3{font:700 1.1rem var(--serif);margin:0 0 .6rem}
+.conv ul{list-style:none;margin:.8rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.3rem 1.5rem;font-variant-numeric:tabular-nums}
+.conv li{display:flex;justify-content:space-between;gap:.75rem;border-bottom:1px dotted var(--rule);padding:.15rem 0}
+
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+caption{text-align:left;padding:.6rem .8rem;font-size:.85rem;color:var(--muted);caption-side:bottom;border-top:1px solid var(--rule)}
+th,td{padding:.5rem .8rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}
+tbody tr:last-child td{border-bottom:0}
+thead th{background:var(--head);font-weight:700;white-space:nowrap;border-bottom:2px solid var(--ink)}
+td[data-v]{font-variant-numeric:tabular-nums}
+tbody tr:hover td{background:color-mix(in srgb,var(--mark) 14%,transparent)}
+th button{all:unset;cursor:pointer;display:inline-flex;gap:.35rem;align-items:center}
+th button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.js th button::after{content:"↕";color:var(--muted);font-size:.8em}
+.js th[aria-sort="ascending"] button::after{content:"↑";color:var(--accent)}
+.js th[aria-sort="descending"] button::after{content:"↓";color:var(--accent)}
+.static-head th{white-space:normal}
+code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--head);padding:.1em .35em;border-radius:3px}
+.nomatch{display:none;padding:.8rem;color:var(--muted)}
+
+.js-only{display:none}
+.js .js-only{display:flex}
+
+footer{margin-top:3.5rem;padding-top:1rem;border-top:1px solid var(--rule);font-size:.85rem;color:var(--muted)}
+
+@media (max-width:42rem){
+  header.hero{grid-template-columns:1fr}
+  .cube{max-width:16rem}
+  th,td{padding:.45rem .6rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{nav.jump,.tools,.conv{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div>
+    <h1>Cubic yard quick reference</h1>
+    <p class="lede"><mark>1 yd³ = 27 ft³</mark>, the volume of a cube 3 ft long, 3 ft wide and 3 ft high.</p>
+    <p class="source">Data compiled from and expanded on this guide: <a href="https://yardtoolshub.com/what-is-a-cubic-yard/">cubic yard size and dimensions guide</a>.</p>
+  </div>
+  <svg class="cube" viewBox="-130 -115 260 232" role="img" aria-label="A cube made of 27 smaller cubes, 3 feet on every side. One small cube is highlighted and equals 1 cubic foot."><polygon class="ft" points="0.0,-102.0 29.4,-85.0 0.0,-68.0 -29.4,-85.0"/><polygon class="ft" points="-29.4,-85.0 0.0,-68.0 -29.4,-51.0 -58.9,-68.0"/><polygon class="ft" points="-58.9,-68.0 -29.4,-51.0 -58.9,-34.0 -88.3,-51.0"/><polygon class="ft" points="29.4,-85.0 58.9,-68.0 29.4,-51.0 0.0,-68.0"/><polygon class="ft" points="0.0,-68.0 29.4,-51.0 0.0,-34.0 -29.4,-51.0"/><polygon class="ft" points="-29.4,-51.0 0.0,-34.0 -29.4,-17.0 -58.9,-34.0"/><polygon class="ft" points="58.9,-68.0 88.3,-51.0 58.9,-34.0 29.4,-51.0"/><polygon class="ft" points="29.4,-51.0 58.9,-34.0 29.4,-17.0 0.0,-34.0"/><polygon class="ft hl" points="0.0,-34.0 29.4,-17.0 0.0,0.0 -29.4,-17.0"/><polygon class="fr" points="88.3,51.0 58.9,68.0 58.9,34.0 88.3,17.0"/><polygon class="fr" points="88.3,17.0 58.9,34.0 58.9,0.0 88.3,-17.0"/><polygon class="fr" points="88.3,-17.0 58.9,0.0 58.9,-34.0 88.3,-51.0"/><polygon class="fr" points="58.9,68.0 29.4,85.0 29.4,51.0 58.9,34.0"/><polygon class="fr" points="58.9,34.0 29.4,51.0 29.4,17.0 58.9,0.0"/><polygon class="fr" points="58.9,0.0 29.4,17.0 29.4,-17.0 58.9,-34.0"/><polygon class="fr" points="29.4,85.0 0.0,102.0 0.0,68.0 29.4,51.0"/><polygon class="fr" points="29.4,51.0 0.0,68.0 0.0,34.0 29.4,17.0"/><polygon class="fr hl" points="29.4,17.0 0.0,34.0 0.0,0.0 29.4,-17.0"/><polygon class="fl" points="-88.3,51.0 -58.9,68.0 -58.9,34.0 -88.3,17.0"/><polygon class="fl" points="-88.3,17.0 -58.9,34.0 -58.9,0.0 -88.3,-17.0"/><polygon class="fl" points="-88.3,-17.0 -58.9,0.0 -58.9,-34.0 -88.3,-51.0"/><polygon class="fl" points="-58.9,68.0 -29.4,85.0 -29.4,51.0 -58.9,34.0"/><polygon class="fl" points="-58.9,34.0 -29.4,51.0 -29.4,17.0 -58.9,0.0"/><polygon class="fl" points="-58.9,0.0 -29.4,17.0 -29.4,-17.0 -58.9,-34.0"/><polygon class="fl" points="-29.4,85.0 0.0,102.0 0.0,68.0 -29.4,51.0"/><polygon class="fl" points="-29.4,51.0 0.0,68.0 0.0,34.0 -29.4,17.0"/><polygon class="fl hl" points="-29.4,17.0 0.0,34.0 0.0,0.0 -29.4,-17.0"/><text class="dim" x="-98.3" y="4.0" text-anchor="end">3 ft</text><text class="dim" x="-56.2" y="98.5" text-anchor="end">3 ft</text><text class="dim" x="56.2" y="98.5" text-anchor="start">3 ft</text></svg>
+</header>
+
+<nav class="jump" aria-label="Jump to a table">
+  <a href="#equivalents">Equivalents</a>
+  <a href="#coverage">Coverage by depth</a>
+  <a href="#quantities">Quantities</a>
+  <a href="#bags">Bag counts</a>
+  <a href="#materials">Material weight</a>
+  <a href="#units">Units</a>
+  <a href="#formulas">Formulas</a>
+  <a href="#checks">Before you order</a>
+</nav>
+
+<section id="equivalents">
+  <h2>Quick reference</h2>
+  <dl class="quick">
+    <div><dt>Cubic feet</dt><dd>27 ft³</dd></div>
+    <div><dt>Cubic inches</dt><dd>46,656 in³</dd></div>
+    <div><dt>Cubic metres</dt><dd>0.7646 m³ (exact: 0.764554857984)</dd></div>
+    <div><dt>Litres</dt><dd>764.6 L</dd></div>
+    <div><dt>US gallons</dt><dd>about 202 gal</dd></div>
+    <div><dt>Coverage at 3 in deep</dt><dd>108 ft² (12 yd²)</dd></div>
+    <div><dt>Bags at 1.25 ft³</dt><dd>21.6, so buy 22</dd></div>
+    <div><dt>Weight</dt><dd>Depends on the material, not the volume</dd></div>
+  </dl>
+
+  <div class="conv js-only" style="display:none">
+    <div style="width:100%">
+      <h3>Convert a volume</h3>
+      <div class="tools" style="margin:0">
+        <label>Amount<input id="cv-val" type="number" inputmode="decimal" min="0" step="any" value="1"></label>
+        <label>Unit
+          <select id="cv-unit">
+            <option value="27" selected>cubic yards (yd³)</option>
+            <option value="1">cubic feet (ft³)</option>
+            <option value="0.000578703704">cubic inches (in³)</option>
+            <option value="35.3146667">cubic metres (m³)</option>
+            <option value="0.0353146667">litres (L)</option>
+            <option value="0.133680556">US gallons (gal)</option>
+          </select>
+        </label>
+      </div>
+      <ul id="cv-out" aria-live="polite"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="coverage">
+  <h2>Coverage of one cubic yard by depth</h2>
+  <p class="cap">Coverage (ft²) = 324 ÷ depth (in). Uniform depth only; allow for uneven ground, settling and losses separately.</p>
+  <div class="tools js-only"><span class="count" data-count-for="t-cover"></span></div>
+  <div class="tablewrap">
+  <table id="t-cover" class="sortable">
+    <thead><tr>
+      <th scope="col"><button type="button">Depth</button></th>
+      <th scope="col"><button type="button">Covers (ft²)</button></th>
+      <th scope="col"><button type="button">Covers (yd²)</button></th>
+      <th scope="col"><button type="button">Covers (m²)</button></th>
+      <th scope="col"><button type="button">yd³ per 100 ft²</button></th>
+      <th scope="col">Note</th>
+    </tr></thead>
+    <tbody>
+<tr><td data-v="0.5">0.5 in</td><td data-v="648.0">648 ft²</td><td data-v="72.0">72 yd²</td><td data-v="60.201169920000005">60.2 m²</td><td data-v="0.15432098765432098">0.154</td><td>—</td></tr>
+<tr><td data-v="1">1 in</td><td data-v="324.0">324 ft²</td><td data-v="36.0">36 yd²</td><td data-v="30.100584960000003">30.1 m²</td><td data-v="0.30864197530864196">0.309</td><td>Matches CSU Extension table</td></tr>
+<tr><td data-v="1.5">1.5 in</td><td data-v="216.0">216 ft²</td><td data-v="24.0">24 yd²</td><td data-v="20.06705664">20.1 m²</td><td data-v="0.46296296296296297">0.463</td><td>—</td></tr>
+<tr><td data-v="2">2 in</td><td data-v="162.0">162 ft²</td><td data-v="18.0">18 yd²</td><td data-v="15.050292480000001">15.1 m²</td><td data-v="0.6172839506172839">0.617</td><td>Matches CSU Extension table</td></tr>
+<tr><td data-v="2.5">2.5 in</td><td data-v="129.6">129.6 ft²</td><td data-v="14.399999999999999">14.4 yd²</td><td data-v="12.040233984">12 m²</td><td data-v="0.7716049382716049">0.772</td><td>—</td></tr>
+<tr><td data-v="3">3 in</td><td data-v="108.0">108 ft²</td><td data-v="12.0">12 yd²</td><td data-v="10.03352832">10 m²</td><td data-v="0.9259259259259259">0.926</td><td>Matches CSU Extension table; common mulch depth</td></tr>
+<tr><td data-v="4">4 in</td><td data-v="81.0">81 ft²</td><td data-v="9.0">9 yd²</td><td data-v="7.525146240000001">7.5 m²</td><td data-v="1.2345679012345678">1.235</td><td>Matches CSU Extension table; common mulch depth</td></tr>
+<tr><td data-v="5">5 in</td><td data-v="64.8">64.8 ft²</td><td data-v="7.199999999999999">7.2 yd²</td><td data-v="6.020116992">6 m²</td><td data-v="1.5432098765432098">1.543</td><td>—</td></tr>
+<tr><td data-v="6">6 in</td><td data-v="54.0">54 ft²</td><td data-v="6.0">6 yd²</td><td data-v="5.01676416">5 m²</td><td data-v="1.8518518518518519">1.852</td><td>Derived</td></tr>
+<tr><td data-v="8">8 in</td><td data-v="40.5">40.5 ft²</td><td data-v="4.5">4.5 yd²</td><td data-v="3.7625731200000003">3.8 m²</td><td data-v="2.4691358024691357">2.469</td><td>—</td></tr>
+<tr><td data-v="9">9 in</td><td data-v="36.0">36 ft²</td><td data-v="4.0">4 yd²</td><td data-v="3.3445094400000004">3.3 m²</td><td data-v="2.7777777777777777">2.778</td><td>—</td></tr>
+<tr><td data-v="10">10 in</td><td data-v="32.4">32.4 ft²</td><td data-v="3.5999999999999996">3.6 yd²</td><td data-v="3.010058496">3 m²</td><td data-v="3.0864197530864197">3.086</td><td>—</td></tr>
+<tr><td data-v="12">12 in</td><td data-v="27.0">27 ft²</td><td data-v="3.0">3 yd²</td><td data-v="2.50838208">2.5 m²</td><td data-v="3.7037037037037037">3.704</td><td>—</td></tr>
+    </tbody>
+    <caption>1–4 in match the Colorado State University Extension coverage table; other depths use the same formula. These are geometric figures, not recommended application depths.</caption>
+  </table>
+  </div>
+</section>
+
+<section id="quantities">
+  <h2>Quantity lookup</h2>
+  <p class="cap">Common order sizes in other units. Wheelbarrow loads assume a full usable load of the stated volume, rounded up.</p>
+  <div class="tools js-only"><span class="count" data-count-for="t-qty"></span></div>
+  <div class="tablewrap">
+  <table id="t-qty" class="sortable">
+    <thead><tr>
+      <th scope="col"><button type="button">Cubic yards</button></th>
+      <th scope="col"><button type="button">ft³</button></th>
+      <th scope="col"><button type="button">m³</button></th>
+      <th scope="col"><button type="button">US gal</button></th>
+      <th scope="col"><button type="button">Loads at 3 ft³</button></th>
+      <th scope="col"><button type="button">Loads at 4 ft³</button></th>
+      <th scope="col"><button type="button">Loads at 6 ft³</button></th>
+    </tr></thead>
+    <tbody>
+<tr><td data-v="0.25">0.25</td><td data-v="6.75">6.75</td><td data-v="0.191138714496">0.1911</td><td data-v="50.49350649">50.5</td><td data-v="3">3</td><td data-v="2">2</td><td data-v="2">2</td></tr>
+<tr><td data-v="0.5">0.5</td><td data-v="13.5">13.5</td><td data-v="0.382277428992">0.3823</td><td data-v="100.98701298">101</td><td data-v="5">5</td><td data-v="4">4</td><td data-v="3">3</td></tr>
+<tr><td data-v="0.75">0.75</td><td data-v="20.25">20.25</td><td data-v="0.5734161434880001">0.5734</td><td data-v="151.48051947">151.5</td><td data-v="7">7</td><td data-v="6">6</td><td data-v="4">4</td></tr>
+<tr><td data-v="1">1</td><td data-v="27">27</td><td data-v="0.764554857984">0.7646</td><td data-v="201.97402596">202</td><td data-v="9">9</td><td data-v="7">7</td><td data-v="5">5</td></tr>
+<tr><td data-v="1.5">1.5</td><td data-v="40.5">40.5</td><td data-v="1.1468322869760001">1.1468</td><td data-v="302.96103894">303</td><td data-v="14">14</td><td data-v="11">11</td><td data-v="7">7</td></tr>
+<tr><td data-v="2">2</td><td data-v="54">54</td><td data-v="1.529109715968">1.5291</td><td data-v="403.94805192">403.9</td><td data-v="18">18</td><td data-v="14">14</td><td data-v="9">9</td></tr>
+<tr><td data-v="3">3</td><td data-v="81">81</td><td data-v="2.2936645739520003">2.2937</td><td data-v="605.92207788">605.9</td><td data-v="27">27</td><td data-v="21">21</td><td data-v="14">14</td></tr>
+<tr><td data-v="4">4</td><td data-v="108">108</td><td data-v="3.058219431936">3.0582</td><td data-v="807.89610384">807.9</td><td data-v="36">36</td><td data-v="27">27</td><td data-v="18">18</td></tr>
+<tr><td data-v="5">5</td><td data-v="135">135</td><td data-v="3.82277428992">3.8228</td><td data-v="1009.8701298000001">1,009.9</td><td data-v="45">45</td><td data-v="34">34</td><td data-v="23">23</td></tr>
+<tr><td data-v="6">6</td><td data-v="162">162</td><td data-v="4.587329147904001">4.5873</td><td data-v="1211.84415576">1,211.8</td><td data-v="54">54</td><td data-v="41">41</td><td data-v="27">27</td></tr>
+<tr><td data-v="8">8</td><td data-v="216">216</td><td data-v="6.116438863872">6.1164</td><td data-v="1615.79220768">1,615.8</td><td data-v="72">72</td><td data-v="54">54</td><td data-v="36">36</td></tr>
+<tr><td data-v="10">10</td><td data-v="270">270</td><td data-v="7.64554857984">7.6455</td><td data-v="2019.7402596000002">2,019.7</td><td data-v="90">90</td><td data-v="68">68</td><td data-v="45">45</td></tr>
+<tr><td data-v="12">12</td><td data-v="324">324</td><td data-v="9.174658295808001">9.1747</td><td data-v="2423.68831152">2,423.7</td><td data-v="108">108</td><td data-v="81">81</td><td data-v="54">54</td></tr>
+<tr><td data-v="15">15</td><td data-v="405">405</td><td data-v="11.46832286976">11.4683</td><td data-v="3029.6103894000003">3,029.6</td><td data-v="135">135</td><td data-v="102">102</td><td data-v="68">68</td></tr>
+<tr><td data-v="20">20</td><td data-v="540">540</td><td data-v="15.29109715968">15.2911</td><td data-v="4039.4805192000003">4,039.5</td><td data-v="180">180</td><td data-v="135">135</td><td data-v="90">90</td></tr>
+    </tbody>
+    <caption>Delivered material forms a mound, not a 3 ft cube. Heavy materials may limit how full a wheelbarrow can safely be.</caption>
+  </table>
+  </div>
+</section>
+
+<section id="bags">
+  <h2>Bags needed by label size</h2>
+  <p class="cap">Whole bags to buy, rounded up. Bags needed = 27 × cubic yards ÷ labelled bag volume.</p>
+  <div class="tools js-only"><span class="count" data-count-for="t-bags"></span></div>
+  <div class="tablewrap">
+  <table id="t-bags" class="sortable">
+    <thead><tr>
+      <th scope="col"><button type="button">Bag label</button></th>
+      <th scope="col"><button type="button">Exact bags per 1 yd³</button></th>
+      <th scope="col"><button type="button">Whole bags, 1 yd³</button></th>
+<th scope="col"><button type="button">0.5 yd³</button></th><th scope="col"><button type="button">1 yd³</button></th><th scope="col"><button type="button">2 yd³</button></th><th scope="col"><button type="button">3 yd³</button></th><th scope="col"><button type="button">5 yd³</button></th>
+    </tr></thead>
+    <tbody>
+<tr><td data-v="0.5">0.5 ft³</td><td data-v="54.0">54</td><td data-v="27">27</td><td data-v="54">54</td><td data-v="108">108</td><td data-v="162">162</td><td data-v="270">270</td></tr>
+<tr><td data-v="0.75">0.75 ft³</td><td data-v="36.0">36</td><td data-v="18">18</td><td data-v="36">36</td><td data-v="72">72</td><td data-v="108">108</td><td data-v="180">180</td></tr>
+<tr><td data-v="1">1 ft³</td><td data-v="27.0">27</td><td data-v="14">14</td><td data-v="27">27</td><td data-v="54">54</td><td data-v="81">81</td><td data-v="135">135</td></tr>
+<tr><td data-v="1.25">1.25 ft³</td><td data-v="21.6">21.6</td><td data-v="11">11</td><td data-v="22">22</td><td data-v="44">44</td><td data-v="65">65</td><td data-v="108">108</td></tr>
+<tr><td data-v="1.5">1.5 ft³</td><td data-v="18.0">18</td><td data-v="9">9</td><td data-v="18">18</td><td data-v="36">36</td><td data-v="54">54</td><td data-v="90">90</td></tr>
+<tr><td data-v="2">2 ft³</td><td data-v="13.5">13.5</td><td data-v="7">7</td><td data-v="14">14</td><td data-v="27">27</td><td data-v="41">41</td><td data-v="68">68</td></tr>
+<tr><td data-v="3">3 ft³</td><td data-v="9.0">9</td><td data-v="5">5</td><td data-v="9">9</td><td data-v="18">18</td><td data-v="27">27</td><td data-v="45">45</td></tr>
+    </tbody>
+    <caption>Check the volume printed on the package. Do not assume all bags hold the same quantity. Compare delivery, handling, storage and minimum order terms before choosing bagged over bulk.</caption>
+  </table>
+  </div>
+</section>
+
+<section id="materials">
+  <h2>Material weight planning</h2>
+  <p class="cap">One cubic yard has the same volume for every material but very different weights. These are general planning ranges for loose material, not figures from any supplier. Confirm density with your supplier.</p>
+  <div class="tools js-only">
+    <label>Filter materials<input id="f-mat" type="search" placeholder="e.g. drainage, base, beds" data-filter="t-mat"></label>
+    <span class="count" data-count-for="t-mat"></span>
+  </div>
+  <div class="tablewrap">
+  <table id="t-mat" class="sortable">
+    <thead><tr>
+      <th scope="col"><button type="button">Material</button></th>
+      <th scope="col">Common project use</th>
+      <th scope="col">What can vary</th>
+      <th scope="col"><button type="button">Approx. lb per yd³</button></th>
+      <th scope="col"><button type="button">Short tons per yd³</button></th>
+      <th scope="col"><button type="button">yd³ per 1,000 lb payload</button></th>
+    </tr></thead>
+    <tbody>
+<tr><td>Mulch and wood chips</td><td>Garden beds, borders, tree areas</td><td>Particle size, moisture, settling</td><td data-v="700.0">400–1,000</td><td data-v="0.35">0.20–0.50</td><td data-v="1.4285714285714286">1.00–2.50</td></tr>
+<tr><td>Compost</td><td>Soil amendment, planting beds</td><td>Feedstock, moisture, screening</td><td data-v="1200.0">900–1,500</td><td data-v="0.6">0.45–0.75</td><td data-v="0.8333333333333334">0.67–1.11</td></tr>
+<tr><td>Topsoil</td><td>Garden beds, planting areas, lawn preparation</td><td>Composition, moisture, density</td><td data-v="2350.0">2,000–2,700</td><td data-v="1.175">1.00–1.35</td><td data-v="0.425531914893617">0.37–0.50</td></tr>
+<tr><td>Fill dirt</td><td>Grading, backfill, leveling</td><td>Clay, sand and rock content; moisture; compaction</td><td data-v="2400.0">2,000–2,800</td><td data-v="1.2">1.00–1.40</td><td data-v="0.4166666666666667">0.36–0.50</td></tr>
+<tr><td>Sand</td><td>Base layers, play areas, mixes</td><td>Moisture (wet sand is much heavier), grading</td><td data-v="2700.0">2,400–3,000</td><td data-v="1.35">1.20–1.50</td><td data-v="0.37037037037037035">0.33–0.42</td></tr>
+<tr><td>Pea gravel</td><td>Pathways, drainage, play areas</td><td>Particle size, void spaces</td><td data-v="2600.0">2,400–2,800</td><td data-v="1.3">1.20–1.40</td><td data-v="0.38461538461538464">0.36–0.42</td></tr>
+<tr><td>Crushed stone (¾ in.)</td><td>Driveways, bases, drainage</td><td>Grading, particle shape, void spaces, compaction</td><td data-v="2550.0">2,300–2,800</td><td data-v="1.275">1.15–1.40</td><td data-v="0.39215686274509803">0.36–0.43</td></tr>
+<tr><td>Decomposed granite</td><td>Paths, patios, base layers</td><td>Fines content, moisture, compaction</td><td data-v="2650.0">2,400–2,900</td><td data-v="1.325">1.20–1.45</td><td data-v="0.37735849056603776">0.34–0.42</td></tr>
+<tr><td>River rock (1–3 in.)</td><td>Drainage swales, borders, decorative beds</td><td>Stone size, void spaces</td><td data-v="2500.0">2,300–2,700</td><td data-v="1.25">1.15–1.35</td><td data-v="0.4">0.37–0.43</td></tr>
+<tr><td>Ready-mix concrete</td><td>Slabs, footings, other concrete elements</td><td>Mix specification, strength, project design</td><td data-v="4000.0">3,900–4,100</td><td data-v="2.0">1.95–2.05</td><td data-v="0.25">0.24–0.26</td></tr>
+    </tbody>
+    <caption>Payload column = 1,000 ÷ density, a weight check only. Use your vehicle’s rated payload; a vehicle can have room for 1 yd³ and still be overloaded. Wet material weighs more. 1 short ton = 2,000 lb.</caption>
+  </table>
+  </div>
+  <p class="nomatch" id="nm-t-mat">No materials match that filter.</p>
+</section>
+
+<section id="units">
+  <h2>Unit equivalents</h2>
+  <p class="cap">Quote terms that look alike but measure different things.</p>
+  <div class="tools js-only">
+    <label>Type
+      <select id="f-unit-type" data-filter-col="t-unit:1">
+        <option value="">All</option><option>Length</option><option>Area</option><option>Volume</option><option>Mass</option>
+      </select>
+    </label>
+    <label>Filter units<input id="f-unit" type="search" placeholder="e.g. gallon, metric" data-filter="t-unit"></label>
+    <span class="count" data-count-for="t-unit"></span>
+  </div>
+  <div class="tablewrap">
+  <table id="t-unit" class="sortable">
+    <thead><tr>
+      <th scope="col"><button type="button">Unit</button></th>
+      <th scope="col"><button type="button">Measures</button></th>
+      <th scope="col">Equivalent</th>
+      <th scope="col">1 unit in yd³</th>
+    </tr></thead>
+    <tbody>
+<tr><td>Inch (in)</td><td>Length</td><td>1⁄12 ft</td><td>—</td></tr>
+<tr><td>Foot (ft)</td><td>Length</td><td>12 in; 0.3048 m</td><td>—</td></tr>
+<tr><td>Yard, linear (yd)</td><td>Length</td><td>3 ft; 0.9144 m (exact)</td><td>—</td></tr>
+<tr><td>Square foot (ft²)</td><td>Area</td><td>144 in²</td><td>—</td></tr>
+<tr><td>Square yard (yd²)</td><td>Area</td><td>9 ft²; about 0.8361 m²</td><td>—</td></tr>
+<tr><td>Cubic inch (in³)</td><td>Volume</td><td>1⁄1,728 ft³</td><td>0.0000214</td></tr>
+<tr><td>Cubic foot (ft³)</td><td>Volume</td><td>1,728 in³; about 0.02832 m³</td><td>0.0370</td></tr>
+<tr><td>Cubic yard (yd³, CY)</td><td>Volume</td><td>27 ft³; 46,656 in³; about 0.7646 m³</td><td>1</td></tr>
+<tr><td>Cubic metre (m³)</td><td>Volume</td><td>about 35.3147 ft³</td><td>1.3080</td></tr>
+<tr><td>Litre (L)</td><td>Volume</td><td>0.001 m³; about 0.03531 ft³</td><td>0.001308</td></tr>
+<tr><td>US gallon (gal)</td><td>Volume</td><td>231 in³; about 0.1337 ft³</td><td>0.004951</td></tr>
+<tr><td>Pound (lb)</td><td>Mass</td><td>16 oz; about 0.4536 kg</td><td>—</td></tr>
+<tr><td>US short ton (ton)</td><td>Mass</td><td>2,000 lb; about 907.2 kg</td><td>—</td></tr>
+<tr><td>Metric tonne (t)</td><td>Mass</td><td>1,000 kg; about 2,204.6 lb; about 1.1023 short tons</td><td>—</td></tr>
+    </tbody>
+    <caption>A cubic yard measures volume. A ton measures mass. A square yard measures area and cannot be converted to a cubic yard without a depth.</caption>
+  </table>
+  </div>
+  <p class="nomatch" id="nm-t-unit">No units match that filter.</p>
+</section>
+
+<section id="formulas">
+  <h2>Formulas</h2>
+  <div class="tablewrap">
+  <table class="static-head">
+    <thead><tr><th scope="col">Task</th><th scope="col">Formula</th><th scope="col">Result in</th><th scope="col">Worked example</th></tr></thead>
+    <tbody>
+<tr><td><strong>Volume, all dimensions in feet</strong></td><td><code>(Length × Width × Depth) ÷ 27</code></td><td>yd³</td><td>12 × 8 × 0.25 = 24 ft³; 24 ÷ 27 = 0.89 yd³</td></tr>
+<tr><td><strong>Volume, depth in inches</strong></td><td><code>(Area in ft² × Depth in inches) ÷ 324</code></td><td>yd³</td><td>(96 × 3) ÷ 324 = 0.89 yd³</td></tr>
+<tr><td><strong>Volume, metric</strong></td><td><code>Area (m²) × Depth (mm) ÷ 1,000</code></td><td>m³</td><td>20 m² × 50 mm ÷ 1,000 = 1.0 m³</td></tr>
+<tr><td><strong>Coverage at a depth</strong></td><td><code>324 ÷ Depth in inches</code></td><td>ft² per yd³</td><td>324 ÷ 3 = 108 ft²</td></tr>
+<tr><td><strong>Coverage in square yards</strong></td><td><code>Coverage in ft² ÷ 9</code></td><td>yd² per yd³</td><td>108 ÷ 9 = 12 yd²</td></tr>
+<tr><td><strong>Bags needed</strong></td><td><code>27 ÷ Bag volume in ft³, round up</code></td><td>bags</td><td>27 ÷ 1.25 = 21.6, buy 22</td></tr>
+<tr><td><strong>Wheelbarrow loads</strong></td><td><code>27 ÷ Usable load volume in ft³, round up</code></td><td>loads</td><td>27 ÷ 4 = 6.75, so 7 loads</td></tr>
+<tr><td><strong>Estimated mass</strong></td><td><code>Volume × Bulk density</code></td><td>lb or kg</td><td>2 yd³ × 2,500 lb/yd³ = 5,000 lb (2.5 short tons)</td></tr>
+    </tbody>
+    <caption>Convert inches to feet before using the feet formula. Entering 3 inches as 3 feet is the most common mistake.</caption>
+  </table>
+  </div>
+</section>
+
+<section id="checks">
+  <h2>Before you order</h2>
+  <div class="tablewrap">
+  <table class="static-head">
+    <thead><tr><th scope="col">Check</th><th scope="col">What to confirm</th></tr></thead>
+    <tbody>
+<tr><td><strong>Unit on the quote</strong></td><td>“Yard” usually means cubic yard for bulk landscaping materials, but confirm. Quotes may use ft³, yd³, CY, m³, tons or tonnes.</td></tr>
+<tr><td><strong>Density basis</strong></td><td>If priced by weight, ask whether the density applies to loose, dry, wet or compacted material.</td></tr>
+<tr><td><strong>Moisture</strong></td><td>Wet soil or aggregate can weigh more than the same volume of dry material. This matters for payload.</td></tr>
+<tr><td><strong>Compaction and settling</strong></td><td>Delivered loose volume can differ from placed volume. There is no universal percentage; it depends on material, spec, ground and method.</td></tr>
+<tr><td><strong>Waste and placement losses</strong></td><td>Base any allowance on site conditions and supplier guidance, not a flat percentage.</td></tr>
+<tr><td><strong>Delivery</strong></td><td>Minimum order, vehicle usable volume, permitted payload, site access and unloading restrictions.</td></tr>
+<tr><td><strong>Pile shape</strong></td><td>A delivered cubic yard is usually a mound, not a 3 × 3 × 3 ft cube.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<footer>
+  Reference tables for planning only. Confirm quantities, density and delivery terms with your supplier. Last updated November 28, 2026.
+</footer>
+</div>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  document.querySelectorAll('.js-only').forEach(function(e){e.style.removeProperty('display')});
+
+  function cellVal(row, i){
+    var c = row.cells[i];
+    var v = c.getAttribute('data-v');
+    return v === null ? c.textContent.trim().toLowerCase() : parseFloat(v);
+  }
+
+  document.querySelectorAll('table.sortable').forEach(function(t){
+    var body = t.tBodies[0];
+    t.querySelectorAll('th button').forEach(function(b){
+      b.addEventListener('click', function(){
+        var th = b.closest('th'), i = th.cellIndex;
+        var dir = th.getAttribute('aria-sort') === 'ascending' ? 'descending' : 'ascending';
+        t.querySelectorAll('th').forEach(function(h){h.removeAttribute('aria-sort')});
+        th.setAttribute('aria-sort', dir);
+        var rows = Array.prototype.slice.call(body.rows);
+        rows.sort(function(a, c){
+          var x = cellVal(a, i), y = cellVal(c, i);
+          var r = (typeof x === 'number' && typeof y === 'number' && !isNaN(x) && !isNaN(y))
+            ? x - y : String(x).localeCompare(String(y), undefined, {numeric:true});
+          return dir === 'ascending' ? r : -r;
+        });
+        rows.forEach(function(r){body.appendChild(r)});
+      });
+    });
+  });
+
+  function updateCount(id){
+    var t = document.getElementById(id), rows = t.tBodies[0].rows, shown = 0;
+    for (var i = 0; i < rows.length; i++) if (rows[i].style.display !== 'none') shown++;
+    var el = document.querySelector('[data-count-for="' + id + '"]');
+    if (el) el.textContent = 'Showing ' + shown + ' of ' + rows.length;
+    var nm = document.getElementById('nm-' + id);
+    if (nm) nm.style.display = shown ? 'none' : 'block';
+  }
+
+  var state = {};
+  function applyFilters(id){
+    var s = state[id] || {}, rows = document.getElementById(id).tBodies[0].rows;
+    for (var i = 0; i < rows.length; i++){
+      var r = rows[i], txt = r.textContent.toLowerCase(), ok = true;
+      if (s.q && txt.indexOf(s.q) === -1) ok = false;
+      if (s.col && r.cells[s.col.i].textContent.trim() !== s.col.v) ok = false;
+      r.style.display = ok ? '' : 'none';
+    }
+    updateCount(id);
+  }
+  document.querySelectorAll('[data-filter]').forEach(function(inp){
+    var id = inp.getAttribute('data-filter');
+    inp.addEventListener('input', function(){
+      (state[id] = state[id] || {}).q = inp.value.trim().toLowerCase();
+      applyFilters(id);
+    });
+  });
+  document.querySelectorAll('[data-filter-col]').forEach(function(sel){
+    var p = sel.getAttribute('data-filter-col').split(':'), id = p[0], i = parseInt(p[1], 10);
+    sel.addEventListener('change', function(){
+      (state[id] = state[id] || {}).col = sel.value ? {i:i, v:sel.value} : null;
+      applyFilters(id);
+    });
+  });
+  document.querySelectorAll('[data-count-for]').forEach(function(el){
+    updateCount(el.getAttribute('data-count-for'));
+  });
+
+  var units = [['yd³',27],['ft³',1],['in³',0.000578703704],['m³',35.3146667],['L',0.0353146667],['US gal',0.133680556]];
+  function fmt(x){
+    if (!isFinite(x)) return '—';
+    var a = Math.abs(x);
+    if (a === 0) return '0';
+    if (a >= 1000) return x.toLocaleString(undefined, {maximumFractionDigits:1});
+    if (a >= 1) return x.toLocaleString(undefined, {maximumFractionDigits:3});
+    return x.toPrecision(4);
+  }
+  function convert(){
+    var v = parseFloat(document.getElementById('cv-val').value);
+    var f = parseFloat(document.getElementById('cv-unit').value);
+    var out = document.getElementById('cv-out');
+    if (isNaN(v) || v < 0){ out.innerHTML = '<li>Enter a number of 0 or more.</li>'; return; }
+    var ft3 = v * f;
+    out.innerHTML = units.map(function(u){
+      return '<li><span>' + u[0] + '</span><span>' + fmt(ft3 / u[1]) + '</span></li>';
+    }).join('');
+  }
+  document.getElementById('cv-val').addEventListener('input', convert);
+  document.getElementById('cv-unit').addEventListener('change', convert);
+  convert();
+})();
+</script>
+</body>
+</html>
